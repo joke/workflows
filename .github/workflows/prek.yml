@@ -1,8 +1,9 @@
 name: prek
 
-# Runs the hooks in prek.toml on every pull request and on every push to main. It is also called
-# from repositories' build.yml, where the check is named `prek / prek`. The step is skipped when
-# the repository has no prek.toml, so a skipped job still satisfies the required check.
+# Runs the hooks of the repository on every pull request and on every push to main. prek reads
+# prek.toml or the older .pre-commit-config.yaml, so both files enable it. It is also called from
+# repositories' build.yml, where the check is named `prek / prek`. The steps are skipped when the
+# repository has neither file, so a skipped job still satisfies the required check.
 on:
   workflow_call:
   pull_request:
@@ -20,8 +21,8 @@ jobs:
     # mise installs the other tools the repository needs. prek is not taken from mise: the action
     # installs its own, so the version is set here and not in mise.toml.
     - uses: jdx/mise-action@v5
-      if: ${{ hashFiles('prek.toml') != '' }}
+      if: ${{ hashFiles('prek.toml', '.pre-commit-config.yaml') != '' }}
     - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
-      if: ${{ hashFiles('prek.toml') != '' }}
+      if: ${{ hashFiles('prek.toml', '.pre-commit-config.yaml') != '' }}
       with:
         prek-version: latest
