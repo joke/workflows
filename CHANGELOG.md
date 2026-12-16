@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/joke/workflows/compare/v1.2.1...v1.2.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* give the prek job its own mise cache key ([ce841c8](https://github.com/joke/workflows/commit/ce841c81bdf0cae7eda45891019d0519c0878a72))
+
 ## [1.2.1](https://github.com/joke/workflows/compare/v1.2.0...v1.2.1) (2026-12-16)
 
 
