@@ -20,6 +20,10 @@ jobs:
     # mise installs the other tools the repository needs. prek is not taken from mise: the action
     # installs its own, so the version is set here and not in mise.toml.
     - uses: jdx/mise-action@v5
+      with:
+        # The build job of a repository with a .mise.toml uses the same cache key. Give this job its own
+        # key, so the two never save or restore each other's cache.
+        cache_key_prefix: mise-prek
     - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
       with:
         prek-version: latest
