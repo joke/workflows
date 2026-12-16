@@ -1,11 +1,18 @@
 # One YAML file per repository in repos/. The shared defaults live in modules/repository; each file
-# sets the metadata and the required checks for that repository. An empty required_checks list
-# skips the required status checks for that repository.
+# sets the metadata and the required checks for that repository, on top of the default prek check.
 
 locals {
   repos = {
     for file in fileset(path.module, "repos/*.yaml") :
     trimsuffix(basename(file), ".yaml") => yamldecode(file("${path.module}/${file}"))
+  }
+
+  # Every repository requires the prek check, which its build.yml calls the shared prek workflow for.
+  # This repository runs the workflow itself, so its check is named prek and it declares that in its
+  # own file instead.
+  default_required_checks = {
+    for name, repo in local.repos :
+    name => name == "workflows" ? [] : ["prek / prek"]
   }
 }
 
@@ -25,7 +32,7 @@ module "repo" {
   description       = each.value.description
   homepage          = each.value.homepage
   topics            = each.value.topics
-  required_checks   = each.value.required_checks
+  required_checks   = distinct(concat(local.default_required_checks[each.key], each.value.required_checks))
   legacy_protection = contains(var.legacy_protection_repos, each.key)
 }
 
