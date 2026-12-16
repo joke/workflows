@@ -3,6 +3,5 @@ description: A Java annotation processor that generates implementation classes f
 homepage: https://joke.github.io/caffeinate/
 topics: [annotation-processor, code-generation, java]
 required_checks:
-- pre-commit.ci - pr
 - Semantic PR
 - build / build
