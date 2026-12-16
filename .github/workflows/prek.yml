@@ -1,0 +1,27 @@
+name: prek
+
+# Runs the hooks in prek.toml on every pull request and on every push to main. It is also called
+# from repositories' build.yml, where the check is named `prek / prek`. The step is skipped when
+# the repository has no prek.toml, so a skipped job still satisfies the required check.
+on:
+  workflow_call:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  prek:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    # mise installs the other tools the repository needs. prek is not taken from mise: the action
+    # installs its own, so the version is set here and not in mise.toml.
+    - uses: jdx/mise-action@v5
+      if: ${{ hashFiles('prek.toml') != '' }}
+    - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
+      if: ${{ hashFiles('prek.toml') != '' }}
+      with:
+        prek-version: latest

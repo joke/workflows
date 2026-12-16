@@ -3,6 +3,5 @@ description: java annotation processor that generated jspeciy package-info.java 
 homepage: ''
 topics: []
 required_checks:
-- pre-commit.ci - pr
 - Semantic PR
 - build / build
