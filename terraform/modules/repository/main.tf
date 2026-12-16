@@ -68,11 +68,14 @@ resource "github_repository_ruleset" "main" {
     required_linear_history = true
 
     pull_request {
-      # No approval is required; see design.md, "No required approvals".
+      # No approval is required; see design.md, "No required approvals". Code owners must still
+      # review the files they own, where a CODEOWNERS file names them.
       required_approving_review_count   = 0
-      require_code_owner_review         = false
+      require_code_owner_review         = true
       dismiss_stale_reviews_on_push     = true
+      require_last_push_approval        = false
       required_review_thread_resolution = true
+      allowed_merge_methods             = ["rebase"]
     }
 
     dynamic "required_status_checks" {
