@@ -3,6 +3,6 @@ description: Shared workflows, and the Terraform configuration for repository se
 homepage: ''
 topics: []
 required_checks:
-- pre-commit.ci - pr
+- prek / prek
 - Semantic PR
 - Terraform Cloud/xckk/repo-id-hKFySZrkxzB3pzrW
