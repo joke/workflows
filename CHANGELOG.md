@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/joke/workflows/compare/v1.2.0...v1.2.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* run prek when a repository uses .pre-commit-config.yaml ([769fbd5](https://github.com/joke/workflows/commit/769fbd503f9b7e4fed498d7356144bd48175516b))
+
 ## [1.2.0](https://github.com/joke/workflows/compare/v1.1.0...v1.2.0) (2026-10-31)
 
 
