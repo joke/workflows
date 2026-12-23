@@ -9,6 +9,7 @@ Reusable GitHub Actions workflows and the Renovate preset shared by my repositor
 | `.github/workflows/gradle-build.yml` | `./gradlew check` with mise and a test report. Job `build`, check `build / build`. | none | none |
 | `.github/workflows/gradle-release.yml` | release-please, Maven Central publish, snapshots. | `tag` (optional, re-publish a failed release) | `GPG_PRIVATE_KEY`, `GPG_PASSPHRASE`, `GPG_FINGERPRINT`, `mavenCentralUsername`, `mavenCentralPassword` |
 | `.github/workflows/zim-release.yml` | release-please with the simple release type for zim modules. | none | none |
+| `.github/workflows/zsh-test.yml` | Runs the caller's `test/smoke.zsh` with the tools in its `.mise.toml`. Job `zsh-test`. | none | none |
 
 Repositories call these with a small `build.yml` and `release.yml`, pinned to a version tag:
 
