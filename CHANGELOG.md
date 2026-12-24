@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/joke/workflows/compare/v1.2.2...v1.3.0) (2026-12-24)
+
+
+### Features
+
+* add a zsh test workflow ([8943d65](https://github.com/joke/workflows/commit/8943d656455db7db561acdb278d3a31c41ff6a55))
+
 ## [1.2.2](https://github.com/joke/workflows/compare/v1.2.1...v1.2.2) (2026-12-16)
 
 
