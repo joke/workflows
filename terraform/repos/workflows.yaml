@@ -1,7 +1,7 @@
 name: workflows
 description: Shared workflows, and the Terraform configuration for repository settings
 homepage: ''
-topics: []
+topics: [github-actions, release-please, renovate, reusable-workflows, terraform]
 required_checks:
 - prek
 - Semantic PR

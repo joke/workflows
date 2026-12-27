@@ -1,5 +1,5 @@
 name: claude-plugins
 description: personal claude plugins
 homepage: ''
-topics: []
+topics: [claude-code, claude-plugins]
 required_checks: []
