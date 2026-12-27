@@ -1,7 +1,7 @@
 name: jspecify
-description: java annotation processor that generated jspeciy package-info.java files
+description: java annotation processor that generated jspecify package-info.java files
 homepage: ''
-topics: []
+topics: [annotation-processor, code-generation, java, jspecify, null-safety]
 required_checks:
 - Semantic PR
 - build / build

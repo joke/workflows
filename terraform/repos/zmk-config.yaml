@@ -1,5 +1,5 @@
 name: zmk-config
 description: zmk firmware for split wireless corne keyboard
 homepage: ''
-topics: []
+topics: [corne, split-keyboard, zmk]
 required_checks: []
