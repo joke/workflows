@@ -1,7 +1,9 @@
 name: gradle-build
 
 # The build for every Gradle library. Each repository calls this workflow from its own build.yml,
-# so the steps are the same everywhere. The check name is build / build.
+# so the steps are the same everywhere. The check name is build / build. It runs on pull requests
+# only: a push to main merges a commit that the pull request check already tested, because the
+# branch must be up to date with main and merges are rebase-only.
 on:
   workflow_call:
 
@@ -15,7 +17,8 @@ jobs:
     # manifest already names the new version, but release-please tags it in a parallel workflow, so
     # the checkout races the tag and the version plugin rejects a manifest version with no tag.
     if: >-
-      ${{ !startsWith(github.head_ref, 'release-please--')
+      ${{ github.event_name == 'pull_request'
+      && !startsWith(github.head_ref, 'release-please--')
       && !startsWith(github.event.head_commit.message, 'chore: release ') }}
     runs-on: ubuntu-latest
     steps:
